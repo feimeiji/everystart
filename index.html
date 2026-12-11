@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Everystart.asia · Bing 搜索</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-grad-1: rgba(14, 165, 233, 0.28);
+      --bg-grad-2: rgba(99, 102, 241, 0.24);
+      --bg-grad-3: rgba(16, 185, 129, 0.16);
+      --text-primary: #f8fafc;
+      --text-secondary: rgba(248, 250, 252, 0.68);
+      --text-muted: rgba(248, 250, 252, 0.45);
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-bg-hover: rgba(255, 255, 255, 0.14);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.28);
+      --glass-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.45);
+      --dropdown-bg: rgba(15, 23, 42, 0.88);
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --chip-active-bg: rgba(56, 189, 248, 0.24);
+      --chip-active-border: rgba(56, 189, 248, 0.55);
+    }
+
+    [data-theme="dawn"] {
+      --bg-base: #e8f0f8;
+      --bg-grad-1: rgba(56, 189, 248, 0.35);
+      --bg-grad-2: rgba(167, 139, 250, 0.28);
+      --bg-grad-3: rgba(251, 146, 60, 0.22);
+      --text-primary: #0f172a;
+      --text-secondary: rgba(15, 23, 42, 0.72);
+      --text-muted: rgba(15, 23, 42, 0.50);
+      --glass-bg: rgba(255, 255, 255, 0.54);
+      --glass-bg-hover: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-highlight: rgba(255, 255, 255, 0.95);
+      --glass-shadow: 0 12px 36px -10px rgba(15, 23, 42, 0.12);
+      --dropdown-bg: rgba(255, 255, 255, 0.94);
+      --accent: #0284c7;
+      --accent-glow: rgba(2, 132, 199, 0.25);
+      --chip-active-bg: rgba(2, 132, 199, 0.15);
+      --chip-active-border: rgba(2, 132, 199, 0.45);
+    }
+
+    [data-theme="nebula"] {
+      --bg-base: #0d0818;
+      --bg-grad-1: rgba(168, 85, 247, 0.30);
+      --bg-grad-2: rgba(236, 72, 153, 0.22);
+      --bg-grad-3: rgba(59, 130, 246, 0.22);
+      --text-primary: #faf5ff;
+      --text-secondary: rgba(250, 245, 255, 0.70);
+      --text-muted: rgba(250, 245, 255, 0.46);
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-bg-hover: rgba(255, 255, 255, 0.14);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.28);
+      --glass-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.5);
+      --dropdown-bg: rgba(24, 15, 40, 0.90);
+      --accent: #c084fc;
+      --accent-glow: rgba(192, 132, 252, 0.35);
+      --chip-active-bg: rgba(192, 132, 252, 0.24);
+      --chip-active-border: rgba(192, 132, 252, 0.55);
+    }
+
+    [data-theme="obsidian"] {
+      --bg-base: #09090b;
+      --bg-grad-1: rgba(113, 113, 122, 0.16);
+      --bg-grad-2: rgba(63, 63, 70, 0.20);
+      --bg-grad-3: rgba(39, 39, 42, 0.22);
+      --text-primary: #fafafa;
+      --text-secondary: rgba(250, 250, 250, 0.65);
+      --text-muted: rgba(250, 250, 250, 0.42);
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-bg-hover: rgba(255, 255, 255, 0.11);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-highlight: rgba(255, 255, 255, 0.22);
+      --glass-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.6);
+      --dropdown-bg: rgba(24, 24, 27, 0.92);
+      --accent: #e4e4e7;
+      --accent-glow: rgba(228, 228, 231, 0.22);
+      --chip-active-bg: rgba(255, 255, 255, 0.16);
+      --chip-active-border: rgba(255, 255, 255, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      transition: background-color 0.45s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(90px);
+      will-change: transform;
+      animation: floatOrb 22s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 52vw;
+      height: 52vw;
+      max-width: 680px;
+      max-height: 680px;
+      top: -15%;
+      left: -10%;
+      background: radial-gradient(circle, var(--bg-grad-1), transparent 70%);
+    }
+
+    .orb-2 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 620px;
+      max-height: 620px;
+      bottom: -18%;
+      right: -8%;
+      background: radial-gradient(circle, var(--bg-grad-2), transparent 70%);
+      animation-delay: -7s;
+      animation-duration: 26s;
+    }
+
+    .orb-3 {
+      width: 40vw;
+      height: 40vw;
+      max-width: 520px;
+      max-height: 520px;
+      top: 38%;
+      left: 55%;
+      background: radial-gradient(circle, var(--bg-grad-3), transparent 70%);
+      animation-delay: -13s;
+      animation-duration: 30s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(4%, 6%, 0) scale(1.06); }
+      100% { transform: translate3d(-3%, -4%, 0) scale(0.96); }
+    }
+
+    .liquid-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .liquid-glass-interactive:hover {
+      background: var(--glass-bg-hover);
+      transform: translateY(-2px);
+    }
+
+    .liquid-glass-interactive:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .search-shell {
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+      transition: box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+    }
+
+    .search-shell:focus-within {
+      background: var(--glass-bg-hover);
+      border-color: var(--accent);
+      box-shadow: 0 16px 48px -10px var(--accent-glow), inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .parody-portal {
+      position: relative;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.16));
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    [data-theme="dawn"] .parody-portal {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.18));
+      border-color: rgba(99, 102, 241, 0.35);
+      box-shadow: 0 10px 28px -10px rgba(99, 102, 241, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .parody-portal:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 16px 36px -10px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .cat-chip {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .cat-chip:hover {
+      background: var(--glass-bg-hover);
+      color: var(--text-primary);
+    }
+
+    .cat-chip.active {
+      background: var(--chip-active-bg);
+      border-color: var(--chip-active-border);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .dropdown-panel {
+      background: var(--dropdown-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in {
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.18s; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-sky-400/30">
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="relative z-20 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 flex items-center justify-between gap-3">
+    <a
+      href="https://webguys.cc"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="liquid-glass liquid-glass-interactive inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium no-underline"
+      style="color: var(--text-primary);"
+      title="前往恶搞之站 (webguys.cc)"
+    >
+      <span class="w-2 h-2 rounded-full bg-gradient-to-r from-sky-400 to-fuchsia-400 animate-pulse"></span>
+      <span>恶搞之站</span>
+      <span class="opacity-55 hidden sm:inline">webguys.cc</span>
+      <svg class="w-3.5 h-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 17L17 7"></path>
+        <path d="M7 7h10v10"></path>
+      </svg>
+    </a>
+
+    <div class="relative">
+      <button
+        id="themeToggleBtn"
+        type="button"
+        class="liquid-glass liquid-glass-interactive px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer"
+        style="color: var(--text-secondary);"
+        aria-expanded="false"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path><path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path><path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <span>主题</span>
+      </button>
+
+      <div id="themeMenu" class="hidden dropdown-panel absolute right-0 mt-2 w-44 rounded-2xl p-1.5 z-50">
+        <button type="button" data-theme-choice="aurora" class="theme-option w-full text-left px-3 py-2 rounded-xl text-sm flex items-center justify-between hover:bg-white/10 transition cursor-pointer" style="color: var(--text-primary);">
+          <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-sky-400"></span>极光深蓝</span>
+          <span class="theme-check text-xs opacity-0">✓</span>
+        </button>
+        <button type="button" data-theme-choice="dawn" class="theme-option w-full text-left px-3 py-2 rounded-xl text-sm flex items-center justify-between hover:bg-white/10 transition cursor-pointer" style="color: var(--text-primary);">
+          <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-300 border border-black/10"></span>液态晨光</span>
+          <span class="theme-check text-xs opacity-0">✓</span>
+        </button>
+        <button type="button" data-theme-choice="nebula" class="theme-option w-full text-left px-3 py-2 rounded-xl text-sm flex items-center justify-between hover:bg-white/10 transition cursor-pointer" style="color: var(--text-primary);">
+          <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-purple-400"></span>暮色星云</span>
+          <span class="theme-check text-xs opacity-0">✓</span>
+        </button>
+        <button type="button" data-theme-choice="obsidian" class="theme-option w-full text-left px-3 py-2 rounded-xl text-sm flex items-center justify-between hover:bg-white/10 transition cursor-pointer" style="color: var(--text-primary);">
+          <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-zinc-400"></span>极简墨黑</span>
+          <span class="theme-check text-xs opacity-0">✓</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-10 flex-1 flex flex-col items-center">
+    <!-- Hero Search & Portal (Centered Compact Column) -->
+    <div class="w-full max-w-3xl flex flex-col items-center mb-8">
+      <!-- Brand & Clock & Greeting -->
+      <section class="text-center mb-6 sm:mb-7 animate-in">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full liquid-glass text-xs font-medium tracking-wide mb-3" style="color: var(--text-secondary);">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+          <span>Everystart.asia</span>
+        </div>
+        <div id="clockTime" class="text-5xl sm:text-7xl font-semibold tracking-tight tabular-nums leading-none mb-2">
+          00:00
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-sm sm:text-base" style="color: var(--text-secondary);">
+          <span id="greetingText">你好</span>
+          <span aria-hidden="true">·</span>
+          <span id="clockDate">加载中...</span>
+        </div>
+      </section>
+
+      <!-- Bing Default Search Bar -->
+      <section class="relative z-30 w-full mb-5 animate-in delay-1">
+        <form id="searchForm" class="search-shell relative flex items-center w-full rounded-full p-1.5 sm:p-2">
+          <div class="relative shrink-0">
+            <button
+              id="engineBtn"
+              type="button"
+              class="flex items-center gap-1.5 pl-3 pr-2.5 py-2 rounded-full hover:bg-white/10 transition cursor-pointer"
+              title="切换搜索引擎（默认 Bing）"
+              aria-expanded="false"
+            >
+              <span id="engineIcon" class="w-5 h-5 flex items-center justify-center"></span>
+              <span id="engineName" class="text-xs sm:text-sm font-medium hidden sm:inline" style="color: var(--text-primary);">Bing</span>
+              <svg class="w-3.5 h-3.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+
+            <div id="engineMenu" class="hidden dropdown-panel absolute left-0 mt-3 w-44 rounded-2xl p-1.5 z-50"></div>
+          </div>
+
+          <input
+            id="searchInput"
+            type="text"
+            autocomplete="off"
+            placeholder="使用 Bing 搜索，或输入网址... (按 / 聚焦)"
+            class="w-full bg-transparent border-0 outline-none px-2.5 sm:px-3 py-2 text-sm sm:text-base placeholder:opacity-50"
+            style="color: var(--text-primary);"
+          />
+
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden shrink-0 p-2 rounded-full hover:bg-white/10 transition cursor-pointer"
+            style="color: var(--text-muted);"
+            title="清空"
+            aria-label="清空搜索词"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+
+          <button
+            type="submit"
+            class="shrink-0 ml-1 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-sm font-medium text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 shadow-md shadow-sky-500/25 transition active:scale-95 cursor-pointer flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <span class="hidden sm:inline">搜索</span>
+          </button>
+        </form>
+        <div id="searchFallbackBar" class="hidden mt-2.5 px-4 py-2 rounded-2xl liquid-glass flex items-center justify-between gap-3 text-xs">
+          <span class="truncate" style="color: var(--text-secondary);">若预览环境拦截了跳转，可复制链接或在浏览器中打开：<a id="searchFallbackLink" href="https://www.bing.com" target="_blank" rel="noopener noreferrer" class="underline text-sky-400 ml-1"></a></span>
+          <button id="copyFallbackBtn" type="button" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 transition cursor-pointer" style="color: var(--text-primary);">复制链接</button>
+        </div>
+      </section>
+
+      <!-- Featured Portal Card: 恶搞之站 (webguys.cc) -->
+      <section class="relative z-10 w-full animate-in delay-2">
+        <a
+          href="https://webguys.cc"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="parody-portal group flex items-center justify-between gap-4 w-full px-5 py-3.5 rounded-2xl no-underline"
+        >
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400/30 via-indigo-500/30 to-fuchsia-500/30 border border-white/25 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-sm sm:text-base truncate" style="color: var(--text-primary);">恶搞之站</span>
+                <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-sky-400/20 border border-sky-400/30 text-sky-300 shrink-0">webguys.cc</span>
+              </div>
+              <p class="text-xs sm:text-sm truncate mt-0.5 mb-0" style="color: var(--text-secondary);">
+                前往恶搞之站完整门户 · 探索更多整活内容
+              </p>
+            </div>
+          </div>
+
+          <div class="shrink-0 flex items-center gap-1.5 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full bg-white/10 group-hover:bg-white/20 transition" style="color: var(--text-primary);">
+            <span class="hidden sm:inline">立即前往</span>
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </div>
+        </a>
+      </section>
+    </div>
+
+    <!-- Full URL Directory from webguys.cc -->
+    <section class="relative z-10 w-full animate-in delay-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5 px-1">
+        <div class="flex items-center gap-2.5">
+          <h2 class="text-sm sm:text-base font-semibold m-0" style="color: var(--text-primary);">网址导览</h2>
+          <span class="text-xs px-2 py-0.5 rounded-full liquid-glass" style="color: var(--text-secondary);">
+            共 <span id="navSitesCountText" class="tabular-nums font-medium">120</span> 个网站
+          </span>
+        </div>
+
+        <!-- Inline Filter -->
+        <div class="relative w-full sm:w-64">
+          <input
+            id="navSiteSearchInput"
+            type="text"
+            autocomplete="off"
+            placeholder="筛选导览网站、域名或分类..."
+            class="liquid-glass w-full pl-9 pr-3 py-1.5 rounded-full text-xs sm:text-sm outline-none focus:border-sky-400 placeholder:opacity-50"
+            style="color: var(--text-primary);"
+          />
+          <svg class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 opacity-50 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="navCategoryFilters" class="flex flex-wrap items-center gap-2 mb-4 px-1">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Sites Grid -->
+      <div id="navSitesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pb-5 pt-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style="color: var(--text-muted);">
+    <p id="dailyQuote" class="m-0 text-center sm:text-left truncate max-w-md"></p>
+    <div class="flex items-center gap-3 shrink-0">
+      <span>Everystart.asia</span>
+      <span aria-hidden="true">·</span>
+      <span>默认引擎：Bing</span>
+      <span aria-hidden="true">·</span>
+      <a href="https://webguys.cc" target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--text-secondary);">webguys.cc</a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-300">
+    <div id="toastText" class="dropdown-panel px-4 py-2 rounded-full text-xs sm:text-sm font-medium" style="color: var(--text-primary);"></div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        theme: "startpage_theme_v1",
+        engine: "startpage_engine_v1"
+      };
+
+      const ENGINES = {
+        bing: {
+          id: "bing",
+          name: "Bing",
+          url: "https://www.bing.com/search?q=",
+          placeholder: "使用 Bing 搜索，或输入网址... (按 / 聚焦)",
+          icon: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-sky-400"><path d="M5 3v15.5l4.2 2.5 8.8-5.1v-4.2l-6.1-2.2 1.8-4.5L9.5 3H5zm4.2 5.2 1.9.7-1.4 3.5 4.4 1.6-4.9 2.8V8.2z"/></svg>`
+        },
+        google: {
+          id: "google",
+          name: "Google",
+          url: "https://www.google.com/search?q=",
+          placeholder: "使用 Google 搜索，或输入网址... (按 / 聚焦)",
+          icon: `<svg viewBox="0 0 24 24" class="w-4 h-4"><path fill="#4285F4" d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5a4.7 4.7 0 0 1-2 3.1v2.6h3.2c1.9-1.8 3.1-4.4 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.2-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.9v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.2 13.7A6 6 0 0 1 5.9 12c0-.6.1-1.2.3-1.7V7.6H2.9A10 10 0 0 0 2 12c0 1.6.4 3.1.9 4.4l3.3-2.7z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.9 1.5l2.9-2.9C17 3 14.7 2 12 2a10 10 0 0 0-9.1 5.6l3.3 2.7C7 7.8 9.3 6 12 6z"/></svg>`
+        },
+        baidu: {
+          id: "baidu",
+          name: "百度",
+          url: "https://www.baidu.com/s?wd=",
+          placeholder: "使用 百度 搜索，或输入网址... (按 / 聚焦)",
+          icon: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-blue-500"><circle cx="8" cy="8" r="2.2"/><circle cx="16" cy="8" r="2.2"/><circle cx="5.5" cy="13" r="2"/><circle cx="18.5" cy="13" r="2"/><path d="M12 11.5c-2.8 0-5 2.1-5 4.6 0 1.8 1.4 3.2 3.3 3.2 1 0 1.3-.3 1.7-.3s.7.3 1.7.3c1.9 0 3.3-1.4 3.3-3.2 0-2.5-2.2-4.6-5-4.6z"/></svg>`
+        },
+        duckduckgo: {
+          id: "duckduckgo",
+          name: "DuckDuckGo",
+          url: "https://duckduckgo.com/?q=",
+          placeholder: "使用 DuckDuckGo 搜索，或输入网址... (按 / 聚焦)",
+          icon: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-orange-400"><circle cx="12" cy="12" r="9"/><circle cx="10" cy="10" r="1.4" fill="#fff"/><circle cx="14.5" cy="10" r="1.4" fill="#fff"/><path d="M9.5 14.5c1.5 1.2 4.2 1.2 5.5 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`
+        }
+      };
+
+      const navSitesCatalog = [{"name": "Google", "url": "https://www.google.com", "cat": "搜索百科", "desc": "全球最大的互联网搜索引擎"}, {"name": "Bing 必应", "url": "https://www.bing.com", "cat": "搜索百科", "desc": "微软旗下支持 AI 对话的搜索引擎"}, {"name": "百度", "url": "https://www.baidu.com", "cat": "搜索百科", "desc": "中文互联网常用搜索引擎"}, {"name": "DuckDuckGo", "url": "https://duckduckgo.com", "cat": "搜索百科", "desc": "主打隐私保护的无追踪搜索引擎"}, {"name": "Perplexity", "url": "https://www.perplexity.ai", "cat": "搜索百科", "desc": "AI 驱动的实时引用答案引擎"}, {"name": "维基百科", "url": "https://zh.wikipedia.org", "cat": "搜索百科", "desc": "自由的全球多语言百科全书"}, {"name": "萌娘百科", "url": "https://zh.moegirl.org.cn", "cat": "搜索百科", "desc": "ACGN 文化与二次元资料百科"}, {"name": "百度百科", "url": "https://baike.baidu.com", "cat": "搜索百科", "desc": "中文网络词条与知识库"}, {"name": "知乎", "url": "https://www.zhihu.com", "cat": "搜索百科", "desc": "中文高质量问答与专栏社区"}, {"name": "Quora", "url": "https://www.quora.com", "cat": "搜索百科", "desc": "海外知识问答与经验分享平台"}, {"name": "WolframAlpha", "url": "https://www.wolframalpha.com", "cat": "搜索百科", "desc": "科学计算与数学知识引擎"}, {"name": "Internet Archive", "url": "https://archive.org", "cat": "搜索百科", "desc": "互联网档案馆与网页时光机"}, {"name": "ChatGPT", "url": "https://chatgpt.com", "cat": "AI 大模型", "desc": "OpenAI 旗舰对话与推理模型"}, {"name": "Google Gemini", "url": "https://gemini.google.com", "cat": "AI 大模型", "desc": "Google 多模态 AI 个人助手"}, {"name": "Claude", "url": "https://claude.ai", "cat": "AI 大模型", "desc": "Anthropic 出品的深度写作与编程 AI"}, {"name": "DeepSeek", "url": "https://chat.deepseek.com", "cat": "AI 大模型", "desc": "国产高性价比开源推理大模型"}, {"name": "Kimi 智能助手", "url": "https://kimi.moonshot.cn", "cat": "AI 大模型", "desc": "月之暗面出品的长文本 AI 助手"}, {"name": "通义千问", "url": "https://tongyi.aliyun.com", "cat": "AI 大模型", "desc": "阿里云旗下全能 AI 对话平台"}, {"name": "文心一言", "url": "https://yiyan.baidu.com", "cat": "AI 大模型", "desc": "百度大语言模型交互平台"}, {"name": "豆包", "url": "https://www.doubao.com", "cat": "AI 大模型", "desc": "字节跳动旗下免费 AI 对话助手"}, {"name": "Midjourney", "url": "https://www.midjourney.com", "cat": "AI 大模型", "desc": "顶级 AI 图像艺术生成平台"}, {"name": "Poe", "url": "https://poe.com", "cat": "AI 大模型", "desc": "聚合多款主流大模型的聊天平台"}, {"name": "Hugging Face", "url": "https://huggingface.co", "cat": "AI 大模型", "desc": "开源 AI 模型、数据集与社区中心"}, {"name": "Groq", "url": "https://groq.com", "cat": "AI 大模型", "desc": "超高速 LPU 大模型推理体验"}, {"name": "GitHub", "url": "https://github.com", "cat": "开发编程", "desc": "全球最大的代码托管与开源社区"}, {"name": "GitLab", "url": "https://gitlab.com", "cat": "开发编程", "desc": "一体化 DevOps 与 Git 托管平台"}, {"name": "Stack Overflow", "url": "https://stackoverflow.com", "cat": "开发编程", "desc": "程序员技术问答与排错社区"}, {"name": "MDN Web Docs", "url": "https://developer.mozilla.org", "cat": "开发编程", "desc": "权威 Web 前端技术文档"}, {"name": "CodePen", "url": "https://codepen.io", "cat": "开发编程", "desc": "前端 HTML/CSS/JS 在线沙盒"}, {"name": "Vercel", "url": "https://vercel.com", "cat": "开发编程", "desc": "现代前端应用极速部署平台"}, {"name": "Netlify", "url": "https://www.netlify.com", "cat": "开发编程", "desc": "静态网站与 Serverless 托管平台"}, {"name": "npm", "url": "https://www.npmjs.com", "cat": "开发编程", "desc": "JavaScript 包管理注册表"}, {"name": "PyPI", "url": "https://pypi.org", "cat": "开发编程", "desc": "Python 官方第三方库仓库"}, {"name": "Docker Hub", "url": "https://hub.docker.com", "cat": "开发编程", "desc": "容器镜像官方仓库与分发中心"}, {"name": "LeetCode 力扣", "url": "https://leetcode.cn", "cat": "开发编程", "desc": "算法刷题与技术面试备考平台"}, {"name": "稀土掘金", "url": "https://juejin.cn", "cat": "开发编程", "desc": "中文开发者技术文章与交流社区"}, {"name": "Figma", "url": "https://www.figma.com", "cat": "设计素材", "desc": "在线协同 UI/UX 界面设计工具"}, {"name": "Canva 可画", "url": "https://www.canva.com", "cat": "设计素材", "desc": "海量模板的在线平面设计工具"}, {"name": "Dribbble", "url": "https://dribbble.com", "cat": "设计素材", "desc": "全球 UI 与视觉设计师作品灵感库"}, {"name": "Behance", "url": "https://www.behance.net", "cat": "设计素材", "desc": "Adobe 旗下创意设计作品展示平台"}, {"name": "Unsplash", "url": "https://unsplash.com", "cat": "设计素材", "desc": "高清免费可商用摄影图库"}, {"name": "Pexels", "url": "https://www.pexels.com", "cat": "设计素材", "desc": "免费高清图片与短视频素材网"}, {"name": "Iconfont", "url": "https://www.iconfont.cn", "cat": "设计素材", "desc": "阿里巴巴矢量图标库"}, {"name": "Lucide Icons", "url": "https://lucide.dev", "cat": "设计素材", "desc": "简洁一致的开源线性图标集"}, {"name": "Coolors", "url": "https://coolors.co", "cat": "设计素材", "desc": "快速生成与调试配色方案"}, {"name": "Remove.bg", "url": "https://www.remove.bg", "cat": "设计素材", "desc": "AI 一键自动抠图去背景"}, {"name": "站酷 ZCOOL", "url": "https://www.zcool.com.cn", "cat": "设计素材", "desc": "国内设计师互动与作品分享平台"}, {"name": "花瓣网", "url": "https://huaban.com", "cat": "设计素材", "desc": "设计灵感采集与素材整理网站"}, {"name": "YouTube", "url": "https://www.youtube.com", "cat": "影音娱乐", "desc": "全球最大的视频分享与创作平台"}, {"name": "Bilibili 哔哩哔哩", "url": "https://www.bilibili.com", "cat": "影音娱乐", "desc": "年轻群体弹幕视频与学习社区"}, {"name": "Netflix", "url": "https://www.netflix.com", "cat": "影音娱乐", "desc": "全球流媒体剧集与电影平台"}, {"name": "Twitch", "url": "https://www.twitch.tv", "cat": "影音娱乐", "desc": "游戏直播与电竞赛事观看平台"}, {"name": "Spotify", "url": "https://open.spotify.com", "cat": "影音娱乐", "desc": "全球正版流媒体音乐与播客"}, {"name": "网易云音乐", "url": "https://music.163.com", "cat": "影音娱乐", "desc": "主打歌单与乐评氛围的音乐平台"}, {"name": "QQ 音乐", "url": "https://y.qq.com", "cat": "影音娱乐", "desc": "腾讯旗下海量正版曲库音乐平台"}, {"name": "Apple Music", "url": "https://music.apple.com", "cat": "影音娱乐", "desc": "无损与空间音频流媒体音乐"}, {"name": "爱奇艺", "url": "https://www.iqiyi.com", "cat": "影音娱乐", "desc": "国内综合影视剧集与综艺平台"}, {"name": "腾讯视频", "url": "https://v.qq.com", "cat": "影音娱乐", "desc": "热门电视剧、动漫与纪录片平台"}, {"name": "豆瓣电影", "url": "https://movie.douban.com", "cat": "影音娱乐", "desc": "电影评分、影评与片单参考库"}, {"name": "SoundCloud", "url": "https://soundcloud.com", "cat": "影音娱乐", "desc": "独立音乐人与电子混音分享平台"}, {"name": "X (Twitter)", "url": "https://x.com", "cat": "社区资讯", "desc": "全球实时资讯与社交动态平台"}, {"name": "Reddit", "url": "https://www.reddit.com", "cat": "社区资讯", "desc": "海量兴趣分版块讨论社区"}, {"name": "微博", "url": "https://weibo.com", "cat": "社区资讯", "desc": "中文热点新闻与社交讨论广场"}, {"name": "小红书", "url": "https://www.xiaohongshu.com", "cat": "社区资讯", "desc": "生活方式、评测与经验分享社区"}, {"name": "豆瓣", "url": "https://www.douban.com", "cat": "社区资讯", "desc": "书影音标记与兴趣小组社区"}, {"name": "V2EX", "url": "https://www.v2ex.com", "cat": "社区资讯", "desc": "创意工作者与程序员技术社区"}, {"name": "少数派", "url": "https://sspai.com", "cat": "社区资讯", "desc": "数码产品、效率软件与深度评测"}, {"name": "36氪", "url": "https://36kr.com", "cat": "社区资讯", "desc": "科技创投、商业与前沿产业资讯"}, {"name": "Hacker News", "url": "https://news.ycombinator.com", "cat": "社区资讯", "desc": "Y Combinator 科技与极客头条"}, {"name": "Product Hunt", "url": "https://www.producthunt.com", "cat": "社区资讯", "desc": "每日全球新奇数码与软件产品榜"}, {"name": "Discord", "url": "https://discord.com", "cat": "社区资讯", "desc": "游戏、开源项目与兴趣语音社群"}, {"name": "Telegram Web", "url": "https://web.telegram.org", "cat": "社区资讯", "desc": "轻量高速的云端即时通讯工具"}, {"name": "Notion", "url": "https://www.notion.so", "cat": "办公效率", "desc": "模块化笔记、知识库与项目协作"}, {"name": "Google Docs", "url": "https://docs.google.com", "cat": "办公效率", "desc": "实时多人在线文档编辑工具"}, {"name": "Google Drive", "url": "https://drive.google.com", "cat": "办公效率", "desc": "云端文件存储与协同网盘"}, {"name": "飞书", "url": "https://www.feishu.cn", "cat": "办公效率", "desc": "字节跳动一站式企业协作平台"}, {"name": "腾讯文档", "url": "https://docs.qq.com", "cat": "办公效率", "desc": "可微信协作的在线文档表格"}, {"name": "语雀", "url": "https://www.yuque.com", "cat": "办公效率", "desc": "蚂蚁集团出品的优雅云端知识库"}, {"name": "Trello", "url": "https://trello.com", "cat": "办公效率", "desc": "经典看板式任务进度管理工具"}, {"name": "Miro", "url": "https://miro.com", "cat": "办公效率", "desc": "团队头脑风暴与在线白板工具"}, {"name": "Excalidraw", "url": "https://excalidraw.com", "cat": "办公效率", "desc": "手绘风开源在线流程图白板"}, {"name": "Grammarly", "url": "https://www.grammarly.com", "cat": "办公效率", "desc": "英文语法检查与写作润色助手"}, {"name": "DeepL", "url": "https://www.deepl.com/translator", "cat": "办公效率", "desc": "高准确度神经网络机器翻译"}, {"name": "Google 翻译", "url": "https://translate.google.com", "cat": "办公效率", "desc": "支持百余种语言的免费在线翻译"}, {"name": "Coursera", "url": "https://www.coursera.org", "cat": "学习教育", "desc": "世界名校公开课与专业证书平台"}, {"name": "edX", "url": "https://www.edx.org", "cat": "学习教育", "desc": "哈佛与 MIT 发起的在线课程平台"}, {"name": "Khan Academy", "url": "https://www.khanacademy.org", "cat": "学习教育", "desc": "免费数学、科学通识教育平台"}, {"name": "中国大学 MOOC", "url": "https://www.icourse163.org", "cat": "学习教育", "desc": "国内高校精品慕课学习平台"}, {"name": "学堂在线", "url": "https://www.xuetangx.com", "cat": "学习教育", "desc": "清华大学发起的中文慕课平台"}, {"name": "Duolingo 多邻国", "url": "https://www.duolingo.com", "cat": "学习教育", "desc": "游戏化外语学习与每日打卡"}, {"name": "TED", "url": "https://www.ted.com", "cat": "学习教育", "desc": "全球思想、科技与设计精选演讲"}, {"name": "MIT OpenCourseWare", "url": "https://ocw.mit.edu", "cat": "学习教育", "desc": "麻省理工学院开放课程资源"}, {"name": "菜鸟教程", "url": "https://www.runoob.com", "cat": "学习教育", "desc": "中文编程入门基础语法手册"}, {"name": "freeCodeCamp", "url": "https://www.freecodecamp.org", "cat": "学习教育", "desc": "免费交互式全栈编程实战课程"}, {"name": "W3Schools", "url": "https://www.w3schools.com", "cat": "学习教育", "desc": "经典 Web 开发速查与练习网站"}, {"name": "Kaggle", "url": "https://www.kaggle.com", "cat": "学习教育", "desc": "数据科学与机器学习竞赛社区"}, {"name": "淘宝", "url": "https://www.taobao.com", "cat": "购物生活", "desc": "国内综合网上购物与集市平台"}, {"name": "京东", "url": "https://www.jd.com", "cat": "购物生活", "desc": "自营数码家电与次日达电商"}, {"name": "拼多多", "url": "https://www.pinduoduo.com", "cat": "购物生活", "desc": "社交拼团与百亿补贴购物平台"}, {"name": "Amazon", "url": "https://www.amazon.com", "cat": "购物生活", "desc": "全球综合电商与云计算服务商"}, {"name": "eBay", "url": "https://www.ebay.com", "cat": "购物生活", "desc": "海外二手收藏与跨境拍卖平台"}, {"name": "小米商城", "url": "https://www.mi.com", "cat": "购物生活", "desc": "小米手机与智能家居生态官网"}, {"name": "Apple 官网", "url": "https://www.apple.com", "cat": "购物生活", "desc": "Mac、iPhone 与配件官方商店"}, {"name": "美团", "url": "https://www.meituan.com", "cat": "购物生活", "desc": "外卖、团购与本地生活服务"}, {"name": "大众点评", "url": "https://www.dianping.com", "cat": "购物生活", "desc": "餐厅探店评价与本地消费指南"}, {"name": "携程旅行", "url": "https://www.ctrip.com", "cat": "购物生活", "desc": "机票、酒店与旅行度假预订"}, {"name": "铁路 12306", "url": "https://www.12306.cn", "cat": "购物生活", "desc": "中国铁路官方火车票预订网站"}, {"name": "高德地图", "url": "https://ditu.amap.com", "cat": "购物生活", "desc": "网页版路线规划与实时地图"}, {"name": "Speedtest", "url": "https://www.speedtest.net", "cat": "在线工具", "desc": "全球精准网络带宽与延迟测速"}, {"name": "TinyPNG", "url": "https://tinypng.com", "cat": "在线工具", "desc": "智能无损压缩 PNG/WebP/JPG"}, {"name": "iLovePDF", "url": "https://www.ilovepdf.com", "cat": "在线工具", "desc": "PDF 合并、拆分、压缩与格式转换"}, {"name": "Smallpdf", "url": "https://smallpdf.com", "cat": "在线工具", "desc": "在线 PDF 编辑与电子签名工具"}, {"name": "Convertio", "url": "https://convertio.co", "cat": "在线工具", "desc": "支持数百种格式的万能文件转换"}, {"name": "Carbon", "url": "https://carbon.now.sh", "cat": "在线工具", "desc": "生成高颜值代码截图分享图"}, {"name": "Regex101", "url": "https://regex101.com", "cat": "在线工具", "desc": "正则表达式在线测试与语法解释"}, {"name": "JSONLint", "url": "https://jsonlint.com", "cat": "在线工具", "desc": "JSON 格式化、校验与排错工具"}, {"name": "菜鸟在线工具", "url": "https://c.runoob.com", "cat": "在线工具", "desc": "一站式编码转换、加密与格式化"}, {"name": "草料二维码", "url": "https://cli.im", "cat": "在线工具", "desc": "国内常用活码与图文二维码平台"}, {"name": "Photopea", "url": "https://www.photopea.com", "cat": "在线工具", "desc": "网页版免安装 Photoshop 替代品"}, {"name": "GeoGebra", "url": "https://www.geogebra.org", "cat": "在线工具", "desc": "动态几何、函数绘图与微积分工具"}];
+
+      const QUOTES = [
+        "保持好奇，保持简洁。",
+        "少即是多，让每一次出发更轻盈。",
+        "认真生活，偶尔去恶搞之站放松一下。",
+        "清晰的工具，安静地服务于你的专注。",
+        "世界很大，从这里开始检索。"
+      ];
+
+      function safeGet(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      let currentTheme = safeGet(STORAGE_KEYS.theme, "aurora");
+      let currentEngine = safeGet(STORAGE_KEYS.engine, "bing");
+      if (!ENGINES[currentEngine]) currentEngine = "bing";
+
+      const navCategories = ["全部", ...Array.from(new Set(navSitesCatalog.map((s) => s.cat)))];
+      let activeNavCategory = "全部";
+      let toastTimer = null;
+
+      // DOM elements
+      const clockTimeEl = document.getElementById("clockTime");
+      const clockDateEl = document.getElementById("clockDate");
+      const greetingEl = document.getElementById("greetingText");
+      const searchForm = document.getElementById("searchForm");
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const engineBtn = document.getElementById("engineBtn");
+      const engineMenu = document.getElementById("engineMenu");
+      const engineIconEl = document.getElementById("engineIcon");
+      const engineNameEl = document.getElementById("engineName");
+      const navCategoryFilters = document.getElementById("navCategoryFilters");
+      const navSiteSearchInput = document.getElementById("navSiteSearchInput");
+      const navSitesGrid = document.getElementById("navSitesGrid");
+      const navSitesCountText = document.getElementById("navSitesCountText");
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const themeMenu = document.getElementById("themeMenu");
+      const dailyQuoteEl = document.getElementById("dailyQuote");
+      const toastEl = document.getElementById("toast");
+      const toastTextEl = document.getElementById("toastText");
+
+      function showToast(msg) {
+        toastTextEl.textContent = msg;
+        toastEl.classList.remove("opacity-0", "translate-y-2");
+        toastEl.classList.add("opacity-100", "translate-y-0");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add("opacity-0", "translate-y-2");
+          toastEl.classList.remove("opacity-100", "translate-y-0");
+        }, 2200);
+      }
+
+      function applyTheme(theme) {
+        currentTheme = theme;
+        if (theme === "aurora") {
+          document.documentElement.removeAttribute("data-theme");
+        } else {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+        safeSet(STORAGE_KEYS.theme, theme);
+
+        document.querySelectorAll(".theme-option").forEach((btn) => {
+          const check = btn.querySelector(".theme-check");
+          if (btn.dataset.themeChoice === theme) {
+            check.classList.remove("opacity-0");
+          } else {
+            check.classList.add("opacity-0");
+          }
+        });
+      }
+
+      function updateClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        clockTimeEl.textContent = `${hh}:${mm}`;
+
+        const days = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+        clockDateEl.textContent = `${now.getMonth() + 1}月${now.getDate()}日 ${days[now.getDay()]}`;
+
+        const h = now.getHours();
+        let greet = "你好";
+        if (h < 5) greet = "夜深了";
+        else if (h < 9) greet = "早上好";
+        else if (h < 12) greet = "上午好";
+        else if (h < 14) greet = "中午好";
+        else if (h < 18) greet = "下午好";
+        else greet = "晚上好";
+        greetingEl.textContent = greet;
+      }
+
+      function renderEngine() {
+        const eng = ENGINES[currentEngine];
+        engineIconEl.innerHTML = eng.icon;
+        engineNameEl.textContent = eng.name;
+        searchInput.placeholder = eng.placeholder;
+
+        engineMenu.innerHTML = Object.values(ENGINES)
+          .map((item) => {
+            const active = item.id === currentEngine;
+            return `
+              <button type="button" data-engine="${item.id}" class="w-full text-left px-3 py-2 rounded-xl text-sm flex items-center justify-between hover:bg-white/10 transition cursor-pointer" style="color: var(--text-primary);">
+                <span class="flex items-center gap-2.5">${item.icon}<span>${item.name}</span></span>
+                <span class="text-xs ${active ? "opacity-100" : "opacity-0"}">✓</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        engineMenu.querySelectorAll("[data-engine]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentEngine = btn.dataset.engine;
+            safeSet(STORAGE_KEYS.engine, currentEngine);
+            renderEngine();
+            engineMenu.classList.add("hidden");
+            engineBtn.setAttribute("aria-expanded", "false");
+            searchInput.focus();
+            showToast(`已切换为 ${ENGINES[currentEngine].name} 搜索`);
+          });
+        });
+      }
+
+      function normalizeUrl(raw) {
+        const trimmed = raw.trim();
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return "https://" + trimmed;
+      }
+
+      function isLikelyUrl(text) {
+        return /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(text) && !/\s/.test(text);
+      }
+
+      function renderNavCategories() {
+        navCategoryFilters.innerHTML = navCategories.map((c) => {
+          const cnt = c === "全部" ? navSitesCatalog.length : navSitesCatalog.filter((s) => s.cat === c).length;
+          const activeClass = c === activeNavCategory ? "active" : "";
+          return `<button data-nav-cat="${escapeHtml(c)}" type="button" class="cat-chip ${activeClass} px-3 py-1.5 rounded-full text-xs cursor-pointer">${escapeHtml(c)} (${cnt})</button>`;
+        }).join("");
+
+        navCategoryFilters.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeNavCategory = btn.getAttribute("data-nav-cat");
+            renderNavCategories();
+            renderNavSites();
+          });
+        });
+      }
+
+      function renderNavSites() {
+        const q = navSiteSearchInput.value.trim().toLowerCase();
+        const filtered = navSitesCatalog.filter((s) => {
+          const catOk = activeNavCategory === "全部" || s.cat === activeNavCategory;
+          const qOk = !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.url.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        navSitesCountText.textContent = String(filtered.length);
+
+        if (filtered.length === 0) {
+          navSitesGrid.innerHTML = `<div class="col-span-full liquid-glass rounded-2xl p-8 text-center text-sm" style="color: var(--text-secondary);">没有找到匹配的网站，换个关键词试试吧</div>`;
+          return;
+        }
+
+        navSitesGrid.innerHTML = filtered.map((s) => {
+          const domain = s.url.replace(/^https?:\/\//, "").split("/")[0];
+          const badge = s.name.slice(0, 2).toUpperCase();
+          return `
+            <a
+              href="${escapeHtml(s.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="liquid-glass liquid-glass-interactive rounded-2xl p-3.5 flex flex-col justify-between gap-2 no-underline group"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400/25 to-indigo-500/25 border border-white/20 font-semibold text-xs flex items-center justify-center shrink-0" style="color: var(--text-primary);">
+                    ${escapeHtml(badge)}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-medium truncate group-hover:text-sky-400 transition-colors" style="color: var(--text-primary);">${escapeHtml(s.name)}</div>
+                    <div class="text-[11px] font-mono truncate" style="color: var(--text-muted);">${escapeHtml(domain)}</div>
+                  </div>
+                </div>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 shrink-0" style="color: var(--text-secondary);">${escapeHtml(s.cat)}</span>
+              </div>
+              <p class="text-xs m-0 line-clamp-2" style="color: var(--text-secondary);">${escapeHtml(s.desc)}</p>
+            </a>
+          `;
+        }).join("");
+      }
+
+      const searchFallbackBar = document.getElementById("searchFallbackBar");
+      const searchFallbackLink = document.getElementById("searchFallbackLink");
+      const copyFallbackBtn = document.getElementById("copyFallbackBtn");
+      let lastSearchTarget = "";
+
+      function isEmbeddedFrame() {
+        try {
+          return window.self !== window.top;
+        } catch (err) {
+          return true;
+        }
+      }
+
+      function copyTextSafe(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        ta.remove();
+      }
+
+      copyFallbackBtn.addEventListener("click", () => {
+        if (!lastSearchTarget) return;
+        copyTextSafe(lastSearchTarget).then(() => showToast("已复制搜索链接"));
+      });
+
+      // Event Listeners
+      searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const query = searchInput.value.trim();
+        if (!query) {
+          searchInput.focus();
+          return;
+        }
+        const target = isLikelyUrl(query)
+          ? normalizeUrl(query)
+          : ENGINES[currentEngine].url + encodeURIComponent(query);
+        lastSearchTarget = target;
+
+        if (!isEmbeddedFrame()) {
+          window.location.href = target;
+          return;
+        }
+
+        const win = window.open(target, "_blank", "noopener,noreferrer");
+        if (!win) {
+          searchFallbackLink.href = target;
+          searchFallbackLink.textContent = target;
+          searchFallbackBar.classList.remove("hidden");
+        } else {
+          searchFallbackBar.classList.add("hidden");
+        }
+      });
+
+      searchInput.addEventListener("input", () => {
+        clearSearchBtn.classList.toggle("hidden", searchInput.value.length === 0);
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        searchInput.focus();
+      });
+
+      navSiteSearchInput.addEventListener("input", renderNavSites);
+
+      engineBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isHidden = engineMenu.classList.contains("hidden");
+        themeMenu.classList.add("hidden");
+        engineMenu.classList.toggle("hidden", !isHidden);
+        engineBtn.setAttribute("aria-expanded", String(isHidden));
+      });
+
+      themeToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isHidden = themeMenu.classList.contains("hidden");
+        engineMenu.classList.add("hidden");
+        themeMenu.classList.toggle("hidden", !isHidden);
+        themeToggleBtn.setAttribute("aria-expanded", String(isHidden));
+      });
+
+      document.querySelectorAll(".theme-option").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyTheme(btn.dataset.themeChoice);
+          themeMenu.classList.add("hidden");
+          themeToggleBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.addEventListener("click", () => {
+        engineMenu.classList.add("hidden");
+        themeMenu.classList.add("hidden");
+        engineBtn.setAttribute("aria-expanded", "false");
+        themeToggleBtn.setAttribute("aria-expanded", "false");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== searchInput && document.activeElement !== navSiteSearchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === "Escape") {
+          engineMenu.classList.add("hidden");
+          themeMenu.classList.add("hidden");
+        }
+      });
+
+      // Init
+      applyTheme(currentTheme);
+      updateClock();
+      setInterval(updateClock, 1000 * 15);
+      renderEngine();
+      renderNavCategories();
+      renderNavSites();
+      dailyQuoteEl.textContent = QUOTES[new Date().getDate() % QUOTES.length];
+    })();
+  </script>
+</body>
+</html>
