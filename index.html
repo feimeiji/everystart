@@ -212,6 +212,28 @@
       box-shadow: 0 16px 36px -10px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
+    .scorelab-portal {
+      position: relative;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.16));
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    [data-theme="dawn"] .scorelab-portal {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.20), rgba(56, 189, 248, 0.18));
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 10px 28px -10px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .scorelab-portal:hover {
+      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.65);
+      box-shadow: 0 16px 36px -10px rgba(16, 185, 129, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
     .cat-chip {
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
@@ -283,7 +305,22 @@
       </svg>
     </a>
 
-    <div class="relative">
+    <div class="flex items-center gap-2">
+      <button
+        id="aboutBtn"
+        type="button"
+        class="liquid-glass liquid-glass-interactive px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer"
+        style="color: var(--text-secondary);"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4"></path>
+          <path d="M12 8h.01"></path>
+        </svg>
+        <span>关于我们</span>
+      </button>
+
+      <div class="relative">
       <button
         id="themeToggleBtn"
         type="button"
@@ -318,6 +355,7 @@
           <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-zinc-400"></span>极简墨黑</span>
           <span class="theme-check text-xs opacity-0">✓</span>
         </button>
+      </div>
       </div>
     </div>
   </header>
@@ -402,15 +440,15 @@
         </div>
       </section>
 
-      <!-- Featured Portal Card: 恶搞之站 (webguys.cc) -->
-      <section class="relative z-10 w-full animate-in delay-2">
+      <!-- Featured Portal Cards: webguys.cc & scorelab.uno -->
+      <section class="relative z-10 w-full grid grid-cols-1 sm:grid-cols-2 gap-3 animate-in delay-2">
         <a
           href="https://webguys.cc"
           target="_blank"
           rel="noopener noreferrer"
-          class="parody-portal group flex items-center justify-between gap-4 w-full px-5 py-3.5 rounded-2xl no-underline"
+          class="parody-portal group flex items-center justify-between gap-3 w-full px-4 py-3.5 rounded-2xl no-underline"
         >
-          <div class="flex items-center gap-3.5 min-w-0">
+          <div class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400/30 via-indigo-500/30 to-fuchsia-500/30 border border-white/25 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
@@ -420,23 +458,50 @@
               </svg>
             </div>
             <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="font-semibold text-sm sm:text-base truncate" style="color: var(--text-primary);">恶搞之站</span>
-                <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-sky-400/20 border border-sky-400/30 text-sky-300 shrink-0">webguys.cc</span>
+              <div class="flex items-center gap-1.5">
+                <span class="font-semibold text-sm truncate" style="color: var(--text-primary);">恶搞之站</span>
+                <span class="px-1.5 py-0.5 text-[10px] font-medium rounded-full bg-sky-400/20 border border-sky-400/30 text-sky-300 shrink-0">webguys.cc</span>
               </div>
-              <p class="text-xs sm:text-sm truncate mt-0.5 mb-0" style="color: var(--text-secondary);">
-                前往恶搞之站完整门户 · 探索更多整活内容
+              <p class="text-xs truncate mt-0.5 mb-0" style="color: var(--text-secondary);">
+                整活宇宙完整门户
               </p>
             </div>
           </div>
 
-          <div class="shrink-0 flex items-center gap-1.5 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full bg-white/10 group-hover:bg-white/20 transition" style="color: var(--text-primary);">
-            <span class="hidden sm:inline">立即前往</span>
-            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7 17L17 7"></path>
-              <path d="M7 7h10v10"></path>
-            </svg>
+          <svg class="w-4 h-4 shrink-0 opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style="color: var(--text-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </a>
+
+        <a
+          href="https://scorelab.uno"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="scorelab-portal group flex items-center justify-between gap-3 w-full px-4 py-3.5 rounded-2xl no-underline"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400/30 to-sky-500/30 border border-white/25 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-semibold text-sm truncate" style="color: var(--text-primary);">ScoreLab code</span>
+                <span class="px-1.5 py-0.5 text-[10px] font-medium rounded-full bg-emerald-400/20 border border-emerald-400/30 text-emerald-300 shrink-0">scorelab.uno</span>
+              </div>
+              <p class="text-xs truncate mt-0.5 mb-0" style="color: var(--text-secondary);">
+                关于我们 · 访问 ScoreLab
+              </p>
+            </div>
           </div>
+
+          <svg class="w-4 h-4 shrink-0 opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style="color: var(--text-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
         </a>
       </section>
     </div>
@@ -483,14 +548,54 @@
   <!-- Subtle Footer -->
   <footer class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pb-5 pt-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style="color: var(--text-muted);">
     <p id="dailyQuote" class="m-0 text-center sm:text-left truncate max-w-md"></p>
-    <div class="flex items-center gap-3 shrink-0">
+    <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 shrink-0">
       <span>Everystart.asia</span>
       <span aria-hidden="true">·</span>
-      <span>默认引擎：Bing</span>
+      <span>关于我们：<button id="footerAboutBtn" type="button" class="hover:underline cursor-pointer bg-transparent border-0 p-0 text-xs" style="color: var(--text-secondary);">ScoreLab code</button></span>
+      <span aria-hidden="true">·</span>
+      <a href="https://scorelab.uno" target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--text-secondary);">scorelab.uno</a>
       <span aria-hidden="true">·</span>
       <a href="https://webguys.cc" target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--text-secondary);">webguys.cc</a>
     </div>
   </footer>
+
+  <!-- About Us Modal (ScoreLab code) -->
+  <div id="aboutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="dropdown-panel w-full max-w-md rounded-3xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400/30 to-sky-500/30 border border-white/25 flex items-center justify-center">
+            <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base font-semibold m-0" style="color: var(--text-primary);">关于我们</h2>
+            <p class="text-xs m-0" style="color: var(--text-muted);">ScoreLab code</p>
+          </div>
+        </div>
+        <button id="closeAboutBtn" type="button" class="p-1.5 rounded-full hover:bg-white/10 transition cursor-pointer" style="color: var(--text-muted);" aria-label="关闭">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <div class="space-y-3 text-sm" style="color: var(--text-secondary);">
+        <p class="m-0 leading-relaxed">
+          <strong style="color: var(--text-primary);">Everystart.asia</strong> 由 <strong style="color: var(--text-primary);">ScoreLab code</strong> 打造，致力于提供简洁美观的液态玻璃起始页体验，默认集成 Bing 搜索与常用网站导览。
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <a href="https://scorelab.uno" target="_blank" rel="noopener noreferrer" class="liquid-glass liquid-glass-interactive px-3.5 py-2.5 rounded-xl no-underline flex items-center justify-between text-xs" style="color: var(--text-primary);">
+            <span>ScoreLab code<br><span class="opacity-60">scorelab.uno</span></span>
+            <span>↗</span>
+          </a>
+          <a href="https://webguys.cc" target="_blank" rel="noopener noreferrer" class="liquid-glass liquid-glass-interactive px-3.5 py-2.5 rounded-xl no-underline flex items-center justify-between text-xs" style="color: var(--text-primary);">
+            <span>恶搞之站<br><span class="opacity-60">webguys.cc</span></span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-300">
@@ -864,7 +969,27 @@
         } else if (e.key === "Escape") {
           engineMenu.classList.add("hidden");
           themeMenu.classList.add("hidden");
+          aboutModal.classList.add("hidden");
         }
+      });
+
+      const aboutBtn = document.getElementById("aboutBtn");
+      const footerAboutBtn = document.getElementById("footerAboutBtn");
+      const aboutModal = document.getElementById("aboutModal");
+      const closeAboutBtn = document.getElementById("closeAboutBtn");
+
+      function openAboutModal() {
+        aboutModal.classList.remove("hidden");
+      }
+      function closeAboutModal() {
+        aboutModal.classList.add("hidden");
+      }
+
+      aboutBtn.addEventListener("click", openAboutModal);
+      footerAboutBtn.addEventListener("click", openAboutModal);
+      closeAboutBtn.addEventListener("click", closeAboutModal);
+      aboutModal.addEventListener("click", (e) => {
+        if (e.target === aboutModal) closeAboutModal();
       });
 
       // Init
